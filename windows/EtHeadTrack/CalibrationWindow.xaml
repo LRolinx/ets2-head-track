@@ -1,0 +1,81 @@
+<Window x:Class="EtHeadTrack.CalibrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="姿态范围校准"
+        Width="650"
+        Height="430"
+        MinWidth="600"
+        MinHeight="390"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource WindowBrush}"
+        Foreground="{StaticResource TextBrush}"
+        UseLayoutRounding="True">
+    <Grid Margin="26"
+          Background="{StaticResource WindowBrush}"
+          TextElement.Foreground="{StaticResource TextBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="中心 + 分轴范围校准"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource PrimaryBrush}" />
+
+        <TextBlock x:Name="StepText"
+                   Grid.Row="1"
+                   Margin="0,12,0,6"
+                   Foreground="{StaticResource MutedBrush}" />
+
+        <TextBlock x:Name="InstructionText"
+                   Grid.Row="2"
+                   FontSize="16"
+                   TextWrapping="Wrap" />
+
+        <TextBlock x:Name="LivePoseText"
+                   Grid.Row="3"
+                   FontFamily="Consolas"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource PrimaryBrush}"
+                   VerticalAlignment="Center"
+                   Text="等待手机姿态…" />
+
+        <TextBlock x:Name="ErrorText"
+                   Grid.Row="4"
+                   Foreground="{StaticResource WarningBrush}"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,8" />
+
+        <Grid Grid.Row="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="140" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="RecordButton"
+                    Grid.Column="0"
+                    Content="记录中心"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Click="RecordButton_OnClick" />
+            <Button Grid.Column="2"
+                    Content="取消"
+                    IsCancel="True"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+        </Grid>
+
+        <TextBlock Grid.Row="6"
+                   Text="角点会同时混合偏航和俯仰；中心、左右、上下分轴记录更准确。"
+                   Foreground="{StaticResource MutedBrush}"
+                   TextWrapping="Wrap"
+                   Margin="0,13,0,0" />
+    </Grid>
+</Window>
